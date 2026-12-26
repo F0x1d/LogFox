@@ -120,7 +120,8 @@ internal class LoggingRepositoryImpl @Inject constructor(
 
     private fun formatTimestampForLogcat(timeMillis: Long): String {
         val seconds = timeMillis / 1000
-        val millis = timeMillis % 1000
+        // logcat reads this part as a decimal fraction, so 5 ms has to be "005"
+        val millis = (timeMillis % 1000).toString().padStart(3, '0')
         return "$seconds.$millis"
     }
 }

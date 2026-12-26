@@ -15,4 +15,6 @@ dependencies {
 
     implementation(libs.androidx.documentfile)
     implementation(libs.timber)
+
+    testImplementation(libs.junit)
 }
